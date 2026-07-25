@@ -192,3 +192,17 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# LMS
+
+*.json
+test.Movies-1-final-no-keywords.ipynb
+test.Movies-1-fixed.ipynb
+test.final_movies.csv
+test.keywords.csv
+test.links.csv
+test.links_small.csv
+test.ratings.csv
+test.ratings_small.csv
+test.tcc_ceds_music.csv
+test.music_data.json
