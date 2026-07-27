@@ -56,14 +56,8 @@ def clean_books(books):
         parsed_authors = clean_authors(book.get("Authors", ""))
         parsed_subjects = clean_subjects(book.get("Subjects", ""))
 
-        # bookshelves_value = book.get("Bookshelves", "")
-        # genre = get_genre(bookshelves_value)
-        # print(f"Title: {book.get('Title', '').strip()}")
-        # print(f"Bookshelves: '{bookshelves_value}'")
-        # print(f"Genre returned: '{genre}'")
-        # print("-" * 40)
-
-        cleaned_book = {            
+        cleaned_book = {  
+            "recordID": book.get("Text#", "").strip(),         
             "title": book.get("Title", "").strip(),
             "authors": [
                 author["name"]
@@ -136,7 +130,7 @@ def validate_books(cleaned_books):
     missing_title = 0
     missing_authors = 0
     invalid_isbn = 0
-    record_number = 1
+    #record_number = 1
 
     for book in cleaned_books:
 
@@ -156,16 +150,7 @@ def validate_books(cleaned_books):
             invalid_isbn += 1
             continue
 
-        # Create a new dictionary with recordID as the first field
-        new_book = {
-            "recordID": f"{record_number:06d}"
-        }
-
-        # Add the rest of the book fields
-        new_book.update(book)
-
-        valid_books.append(new_book)
-        record_number += 1
+        valid_books.append(book)
 
     print("Missing title:", missing_title)
     print("Missing authors:", missing_authors)
@@ -185,15 +170,20 @@ if __name__ == "__main__":
     books = read_books(csv_file)
     cleaned_books = clean_books(books)
     valid_books = validate_books(cleaned_books)
-    books_to_process = valid_books[:50]
+    books_to_process = valid_books
+    books_to_write = valid_books
+    # books_to_process = valid_books[:50]
+    # books_to_write = valid_books[:50]
+
 
     print("Books read: ", len(books))
     print("Books cleaned: ", len(cleaned_books))
     print("Books validated: ", len(valid_books))
-
-    books_to_write = valid_books[:50]
     print("Books being written to JSON file: ", len(books_to_write))
-    write_json(valid_books[:50], json_file)
+
+  
+    # write_json(valid_books[:50], json_file)
+    write_json(valid_books, json_file)
     
     #this is so only the first 5 rows are returned for testing purposes
     # for book in books[:5]:
